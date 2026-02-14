@@ -1,0 +1,10 @@
+services:
+  renovate:
+    build: .
+    environment:
+      - RENOVATE_TOKEN=${RENOVATE_TOKEN}
+      - RENOVATE_PLATFORM=${RENOVATE_PLATFORM:-github}
+      - RENOVATE_REPOSITORIES=${RENOVATE_REPOSITORIES}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - ./renovate.json:/usr/src/app/renovate.json:ro
